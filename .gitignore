@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+annotation/.venv*/
+
+# Data: pose sets, labels, raw videos, window cache (downloaded from the release page or produced by annotation/)
+data/
+
+# Trained models of the paper (release asset) and everything the scripts write
+checkpoints/paper/
+runs/
+results/
+*.log
+
+# Detector and pose weights, TensorRT engines
+*.pth
+*.pt
+*.onnx
+*.engine
+*.trt
+
+# Archives, IDE and OS files
+*.zip
+.idea/
+.vscode/
+Thumbs.db
+desktop.ini
+.DS_Store

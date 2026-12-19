@@ -1,0 +1,48 @@
+
+Reproducibility of STG-NF on ShanghaiTech (AlphaPose poses, original rule; published: 85.9)
+  100 runs: 85.21 ± 0.40, maximum 85.87, runs with at least 85.9: 0
+  first 30 runs: 85.21 ± 0.51, minimum 82.77
+
+Table 1. Pose extraction on ShanghaiTech, original scoring rule (AUC, %; difference to the first row)
+  AlphaPose poses (base method)              85.21 ± 0.51   
+  new pipeline, delta = 0.41 (default)       84.33 ± 0.49   -0.87   1/30  p=3e-06
+  new pipeline, delta = 0.7                  85.64 ± 0.29   +0.43  28/30  p=4e-07
+  set A: delta = 0.7 + confidence filter     85.93 ± 0.33   +0.72  30/30  p=2e-09
+  set B: as A, ByteTrack                     85.88 ± 0.32   +0.68  28/30  p=4e-08
+
+Table 2. Scoring rules and the height threshold on ShanghaiTech (AUC, %; in brackets the gain to the row above)
+                                                AlphaPose poses              set A
+  original rule                                           85.21              85.93
+  mirrored copy + per-camera normalisation        85.62 (+0.42)      86.57 (+0.64)
+  the same + trimmed joint sum, k = 1             85.83 (+0.20)      86.85 (+0.28)
+  the same + height threshold of 24 px              not applied      87.24 (+0.39)
+  mirrored copy alone, gain                               +0.25              +0.19
+  per-camera normalisation alone, gain                    +0.21              +0.38
+
+Proposed method (set A with the height threshold, three scoring rules) against the base method, ShanghaiTech
+                                   AUC, %     AUC on HR, %            AP, %
+  base method                85.21 ± 0.51     86.73 ± 0.53       82.8 ± 0.5
+  proposed method            87.24 ± 0.28     88.58 ± 0.27       85.6 ± 0.3
+  difference, seed-paired: +2.03  30/30  p=2e-09
+  better than the base method in 9 of 12 cameras with abnormal frames
+  bootstrap over the 107 test videos, 1000 samples: 95 % interval of the difference [+0.67, +3.48], positive in 100.0 % of the samples
+
+Table 4. The components on UBnormal and Avenue with unchanged parameters (AUC, %)
+                                                           UBnormal test       UBnormal validation                    Avenue                 HR-Avenue
+  1. AlphaPose poses (base method)                          70.27 ± 0.69              78.61 ± 0.80                         -                         -
+  2. new pipeline, delta = 0.41                             75.33 ± 0.52              86.82 ± 0.53              63.73 ± 1.12              60.71 ± 1.25
+  3. new pipeline, delta = 0.7                              75.60 ± 0.61              86.55 ± 0.55              64.65 ± 1.20              61.79 ± 1.28
+  4. row 3 + confidence filter                              74.67 ± 0.71              83.98 ± 0.61              62.34 ± 1.26              59.78 ± 1.21
+  5. row 4 + height threshold                               73.53 ± 0.77              81.25 ± 0.69              62.34 ± 1.27              59.78 ± 1.21
+  6. row 3 + mirrored copy + normalisation                  76.29 ± 0.68              88.38 ± 0.77              64.69 ± 0.84              61.83 ± 0.86
+  7. row 6 + trimmed joint sum                              75.82 ± 0.65              86.78 ± 0.63              64.55 ± 0.92              61.63 ± 0.91
+  seed-paired differences (mean, runs where better, p):
+  rows 1 -> 3, new pipeline                        +5.33  30/30  p=2e-09     +7.94  30/30  p=2e-09                         -                         -
+  rows 2 -> 3, delta 0.41 -> 0.7                   +0.28  23/30  p=7e-04     -0.28   9/30  p=3e-03     +0.92  26/30  p=7e-07     +1.08  27/30  p=6e-07
+  rows 3 -> 4, confidence filter                   -0.93   1/30  p=4e-09     -2.57   0/30  p=2e-09     -2.32   1/30  p=6e-09     -2.01   2/30  p=3e-07
+  rows 4 -> 5, height threshold                    -1.14   0/30  p=2e-09     -2.73   0/30  p=2e-09     +0.00  11/30  p=3e-03     +0.00  11/30  p=3e-03
+  rows 3 -> 6, mirrored copy + normalisation       +0.69  29/30  p=6e-09     +1.84  30/30  p=2e-09     +0.04  19/30  p=3e-01     +0.05  18/30  p=4e-01
+    mirrored copy alone                            +0.17  24/30  p=6e-05     -0.34   4/30  p=2e-07     +0.04  19/30  p=3e-01     +0.05  18/30  p=4e-01
+    normalisation alone                            +0.35  27/30  p=3e-06     +1.82  30/30  p=2e-09     -0.00   7/30  p=8e-01     -0.00   8/30  p=1e+00
+  rows 6 -> 7, trimmed joint sum                   -0.47   0/30  p=2e-09     -1.60   0/30  p=2e-09     -0.14   9/30  p=2e-02     -0.20   8/30  p=2e-03
+  UBnormal, AlphaPose poses: maximum over 30 runs 71.66 (published: 71.8)

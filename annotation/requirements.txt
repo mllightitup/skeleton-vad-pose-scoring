@@ -1,0 +1,16 @@
+# Environment of the detection and pose stages (and of prepare_dataset.py), Python 3.14.
+#   uv venv annotation/.venv --python 3.14
+#   uv pip install --python annotation/.venv -r annotation/requirements.txt --index-strategy unsafe-best-match
+# Tracking runs in a separate Python 3.13 environment (boxmot does not support 3.14): annotation/requirements-track.txt
+--extra-index-url https://download.pytorch.org/whl/cu134
+--extra-index-url https://pypi.nvidia.com
+torch==2.15.0+cu134
+torchvision==0.29.2+cu134
+rfdetr[plus]==1.12.0
+transformers==5.22.2
+av==19.0.2
+opencv-python-headless
+orjson
+numpy
+scipy
+pillow

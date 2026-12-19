@@ -1,0 +1,10 @@
+# Environment of the tracking stage (boxmot does not support Python 3.14 yet), Python 3.13.
+#   uv venv annotation/.venv-track --python 3.13
+#   uv pip install --python annotation/.venv-track -r annotation/requirements-track.txt --index-strategy unsafe-best-match
+--extra-index-url https://download.pytorch.org/whl/cu134
+torch==2.15.0+cu134
+torchvision==0.29.2+cu134
+boxmot==26.0.0
+numpy
+opencv-python-headless
+orjson
