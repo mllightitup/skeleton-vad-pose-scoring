@@ -41,7 +41,7 @@ A GPU is not required for evaluation, but everything below was run on one (RTX 5
 ## Data
 
 The pose sets, the frame labels and the trained models are not in the repository. Download the archives from the
-[Google Drive folder](DRIVE_FOLDER_LINK) and unpack them into the repository root (they contain the `data/` and
+[Google Drive folder](https://drive.google.com/drive/folders/1qoh_UGEvgkqLOHSZwjHvcv_N1Ua-7gIR?usp=sharing) and unpack them into the repository root (they contain the `data/` and
 `checkpoints/paper/` folders):
 
 | Archive | Contents | Size |

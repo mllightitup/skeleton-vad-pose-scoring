@@ -20,7 +20,7 @@ uv sync
 ## Данные
 
 Наборы поз, разметка кадров и обученные модели в репозиторий не входят. Архивы нужно скачать из
-[папки на Google Диске](DRIVE_FOLDER_LINK) и распаковать в корень репозитория (в них лежат папки `data/` и
+[папки на Google Диске](https://drive.google.com/drive/folders/1qoh_UGEvgkqLOHSZwjHvcv_N1Ua-7gIR?usp=sharing) и распаковать в корень репозитория (в них лежат папки `data/` и
 `checkpoints/paper/`):
 
 | Архив | Содержимое |
